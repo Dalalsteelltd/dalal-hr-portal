@@ -8,6 +8,9 @@ import {
 } from "@/services/google-sheets";
 import { sanitizeInput } from "@/utils/sanitize";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // GET: Fetch complaints
 export async function GET() {
   const user = await getSessionUser();
@@ -21,7 +24,7 @@ export async function GET() {
       return NextResponse.json({ success: true, data: complaints });
     }
 
-    const complaints = await getComplaintsByEmployee(user.employee_id);
+    const complaints = await getComplaintsByEmployee(user.employee_id, user.full_name);
     return NextResponse.json({ success: true, data: complaints });
   } catch (error) {
     console.error("Complaints GET error:", error);
@@ -44,15 +47,21 @@ export async function POST(request: NextRequest) {
 
     // Admin updating complaint status
     if (body.action === "update_status" && user.role === "admin") {
-      const { employee_id, date_submitted, new_status } = body;
+      const { employee_id, full_name, date_submitted, new_status, complaint } = body;
       if (!employee_id || !date_submitted || !new_status) {
         return NextResponse.json(
           { success: false, error: "Missing required fields." },
           { status: 400 }
         );
       }
-      await updateComplaintStatus(employee_id, date_submitted, new_status);
-      return NextResponse.json({ success: true, message: "Status updated." });
+      try {
+        await updateComplaintStatus(employee_id, date_submitted, new_status, full_name, complaint);
+        return NextResponse.json({ success: true, message: "Status updated." });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Update failed.";
+        console.error("Complaint update failed:", msg);
+        return NextResponse.json({ success: false, error: msg }, { status: 400 });
+      }
     }
 
     // Employee submitting a new complaint

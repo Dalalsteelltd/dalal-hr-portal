@@ -53,8 +53,8 @@ export default function SidebarLayout({ user, onLogout, children }: SidebarLayou
             D
           </div>
         ) : (
-          <div className="bg-white/95 rounded-lg p-3 inline-block">
-            <DsiLogo width={160} />
+          <div className="flex justify-center">
+            <DsiLogo width={180} />
           </div>
         )}
       </div>

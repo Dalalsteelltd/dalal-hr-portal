@@ -9,7 +9,7 @@ export default function AdminComplaintsPage() {
   const [updating, setUpdating] = useState<string | null>(null);
 
   const loadComplaints = () => {
-    fetch("/api/complaints")
+    fetch("/api/complaints", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => d.success && setComplaints(d.data || []));
   };
@@ -20,19 +20,26 @@ export default function AdminComplaintsPage() {
     const key = c.employee_id + c.date_submitted;
     setUpdating(key);
     try {
-      await fetch("/api/complaints", {
+      const res = await fetch("/api/complaints", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_status",
           employee_id: c.employee_id,
+          full_name: c.full_name,
+          complaint: c.complaint,
           date_submitted: c.date_submitted,
           new_status: newStatus,
         }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        alert("Failed to update status: " + (data.error || res.statusText));
+        return;
+      }
       loadComplaints();
-    } catch {
-      alert("Failed to update status.");
+    } catch (e) {
+      alert("Failed to update status: " + (e instanceof Error ? e.message : String(e)));
     } finally {
       setUpdating(null);
     }
