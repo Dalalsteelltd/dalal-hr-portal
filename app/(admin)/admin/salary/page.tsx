@@ -26,7 +26,7 @@ export default function AdminSalaryPage() {
       )
     : salaries;
 
-  const totalPayroll = filtered.reduce((s, r) => s + r.total_salary, 0);
+  const totalPayroll = filtered.reduce((s, r) => s + r.netpay, 0);
 
   return (
     <div>
@@ -49,25 +49,26 @@ export default function AdminSalaryPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-navy-600 text-white">
-                {["ID", "Name", "Month", "Net Pay", "Tax", "Deduction", "Allowance", "Bonus", "Total"].map((h) => (
+                {["ID", "Name", "Month", "Basic", "Allowances", "Overtime", "Bonus", "Gross", "Deductions", "Net Pay"].map((h) => (
                   <th key={h} className="px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={9} className="px-4 py-10 text-center text-gray-400">No records found</td></tr>
+                <tr><td colSpan={10} className="px-4 py-10 text-center text-gray-400">No records found</td></tr>
               ) : filtered.map((r, i) => (
                 <tr key={i} className={`border-b border-gray-100 hover:bg-gray-50 ${i % 2 ? "bg-gray-50/50" : ""}`}>
                   <td className="px-4 py-3 font-semibold text-navy-600">{r.employee_id}</td>
                   <td className="px-4 py-3">{r.full_name}</td>
                   <td className="px-4 py-3">{r.month}</td>
-                  <td className="px-4 py-3">{fmt(r.netpay)}</td>
-                  <td className="px-4 py-3 text-red-600">{fmt(r.tax)}</td>
-                  <td className="px-4 py-3">{fmt(r.monthly_deduction)}</td>
-                  <td className="px-4 py-3">{fmt(r.allowance)}</td>
+                  <td className="px-4 py-3">{fmt(r.basic)}</td>
+                  <td className="px-4 py-3">{fmt(r.total_allowances)}</td>
+                  <td className="px-4 py-3">{fmt(r.overtime)}</td>
                   <td className="px-4 py-3 text-green-700">{fmt(r.bonus)}</td>
-                  <td className="px-4 py-3 font-bold text-navy-600">{fmt(r.total_salary)}</td>
+                  <td className="px-4 py-3">{fmt(r.gross)}</td>
+                  <td className="px-4 py-3 text-red-600">{fmt(r.total_deductions)}</td>
+                  <td className="px-4 py-3 font-bold text-navy-600">{fmt(r.netpay)}</td>
                 </tr>
               ))}
             </tbody>

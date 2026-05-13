@@ -14,12 +14,30 @@ export interface SalaryRecord {
   employee_id: string;
   full_name: string;
   month: string;
-  tax: number;
-  netpay: number;
-  monthly_deduction: number;
-  allowance: number;
+
+  // Earnings (from sheet)
+  basic: number;
+  transport_allowance: number;
+  housing_allowance: number;
+  other_allowances: number;
+  overtime: number;
   bonus: number;
-  total_salary: number;
+
+  // Deductions (from sheet)
+  tax: number;
+  absent: number;
+  lateness: number;
+  disciplinary_action: number;
+  loan_iou: number;
+  food_deduction: number;
+
+  // Net (from sheet)
+  netpay: number;
+
+  // Computed server-side
+  total_allowances: number;
+  total_deductions: number;
+  gross: number;
 }
 
 // ─── Complaint ──────────────────────────────────

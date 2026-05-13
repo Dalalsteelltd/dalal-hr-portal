@@ -24,14 +24,14 @@ export default function SalaryPage() {
     ? records.filter((r) => r.month.toLowerCase().includes(filter.toLowerCase()))
     : records;
 
-  const totalEarned = records.reduce((s, r) => s + r.total_salary, 0);
+  const totalEarned = records.reduce((s, r) => s + r.netpay, 0);
   const avgSalary = records.length ? Math.round(totalEarned / records.length) : 0;
   const totalBonus = records.reduce((s, r) => s + r.bonus, 0);
   const totalTax = records.reduce((s, r) => s + r.tax, 0);
 
   const summaryCards = [
-    { label: "Total earned", value: fmt(totalEarned), color: "#2E7D32" },
-    { label: "Average salary", value: fmt(avgSalary), color: "#0D2D5E" },
+    { label: "Total net pay", value: fmt(totalEarned), color: "#2E7D32" },
+    { label: "Average net pay", value: fmt(avgSalary), color: "#0D2D5E" },
     { label: "Total bonus", value: fmt(totalBonus), color: "#E65100" },
     { label: "Total tax", value: fmt(totalTax), color: "#CC0000" },
   ];
@@ -50,14 +50,26 @@ export default function SalaryPage() {
       <h3>Employee Details</h3>
       <table><tr><th>Employee ID</th><td>${user.employee_id}</td><th>Name</th><td>${user.full_name}</td></tr>
       <tr><th>Department</th><td>${user.department}</td><th>Period</th><td>${r.month}</td></tr></table>
-      <h3>Salary Breakdown</h3>
+      <h3>Earnings</h3>
       <table><tr><th>Component</th><th>Amount (₦)</th></tr>
-      <tr><td>Net Pay</td><td>${r.netpay.toLocaleString()}</td></tr>
-      <tr><td>Allowance</td><td>${r.allowance.toLocaleString()}</td></tr>
+      <tr><td>Basic</td><td>${r.basic.toLocaleString()}</td></tr>
+      <tr><td>Transport Allowance</td><td>${r.transport_allowance.toLocaleString()}</td></tr>
+      <tr><td>Housing Allowance</td><td>${r.housing_allowance.toLocaleString()}</td></tr>
+      <tr><td>Other Allowances</td><td>${r.other_allowances.toLocaleString()}</td></tr>
+      <tr><td>Overtime</td><td>${r.overtime.toLocaleString()}</td></tr>
       <tr><td>Bonus</td><td>${r.bonus.toLocaleString()}</td></tr>
+      <tr class="total"><td>Gross Earnings</td><td>₦${r.gross.toLocaleString()}</td></tr></table>
+      <h3>Deductions</h3>
+      <table><tr><th>Component</th><th>Amount (₦)</th></tr>
       <tr><td>Tax</td><td>-${r.tax.toLocaleString()}</td></tr>
-      <tr><td>Deduction</td><td>-${r.monthly_deduction.toLocaleString()}</td></tr>
-      <tr class="total"><td>Total Salary</td><td>₦${r.total_salary.toLocaleString()}</td></tr></table>
+      <tr><td>Absent</td><td>-${r.absent.toLocaleString()}</td></tr>
+      <tr><td>Lateness</td><td>-${r.lateness.toLocaleString()}</td></tr>
+      <tr><td>Disciplinary Action</td><td>-${r.disciplinary_action.toLocaleString()}</td></tr>
+      <tr><td>Loan / IOU</td><td>-${r.loan_iou.toLocaleString()}</td></tr>
+      <tr><td>Food Deduction</td><td>-${r.food_deduction.toLocaleString()}</td></tr>
+      <tr class="total"><td>Total Deductions</td><td>-₦${r.total_deductions.toLocaleString()}</td></tr></table>
+      <h3>Net Pay</h3>
+      <table><tr class="total"><td>Take Home</td><td>₦${r.netpay.toLocaleString()}</td></tr></table>
       <div style="display:flex;justify-content:space-between;margin-top:60px">
       <div><div style="border-top:1px solid #333;width:200px;padding-top:8px;font-size:12px">Employee Signature</div></div>
       <div><div style="border-top:1px solid #333;width:200px;padding-top:8px;font-size:12px">HR Manager</div></div></div>
@@ -95,23 +107,24 @@ export default function SalaryPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-navy-600 text-white">
-                {["Month", "Net Pay", "Tax", "Deduction", "Allowance", "Bonus", "Total", "Action"].map((h) => (
+                {["Month", "Basic", "Allowances", "Overtime", "Bonus", "Gross", "Deductions", "Net Pay", "Action"].map((h) => (
                   <th key={h} className="px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-400">No salary records found</td></tr>
+                <tr><td colSpan={9} className="px-4 py-10 text-center text-gray-400">No salary records found</td></tr>
               ) : filtered.map((r, i) => (
                 <tr key={i} className={`border-b border-gray-100 ${i % 2 ? "bg-gray-50" : ""}`}>
                   <td className="px-4 py-3 font-semibold text-navy-600">{r.month}</td>
-                  <td className="px-4 py-3">{fmt(r.netpay)}</td>
-                  <td className="px-4 py-3 text-red-600">{fmt(r.tax)}</td>
-                  <td className="px-4 py-3">{fmt(r.monthly_deduction)}</td>
-                  <td className="px-4 py-3">{fmt(r.allowance)}</td>
+                  <td className="px-4 py-3">{fmt(r.basic)}</td>
+                  <td className="px-4 py-3">{fmt(r.total_allowances)}</td>
+                  <td className="px-4 py-3">{fmt(r.overtime)}</td>
                   <td className="px-4 py-3 text-green-700">{fmt(r.bonus)}</td>
-                  <td className="px-4 py-3 font-bold text-navy-600">{fmt(r.total_salary)}</td>
+                  <td className="px-4 py-3">{fmt(r.gross)}</td>
+                  <td className="px-4 py-3 text-red-600">{fmt(r.total_deductions)}</td>
+                  <td className="px-4 py-3 font-bold text-navy-600">{fmt(r.netpay)}</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setPayslip(r)}
@@ -146,23 +159,47 @@ export default function SalaryPage() {
                 <div><span className="text-[11px] text-gray-400">PERIOD</span><div className="font-semibold">{payslip.month}</div></div>
               </div>
               <div className="border-t-2 border-gray-100 pt-4 space-y-0">
+                <div className="text-[11px] font-bold uppercase text-gray-400 pb-1">Earnings</div>
                 {[
-                  { label: "Net Pay", val: payslip.netpay, pos: true },
-                  { label: "Allowance", val: payslip.allowance, pos: true },
-                  { label: "Bonus", val: payslip.bonus, pos: true },
-                  { label: "Tax", val: payslip.tax, pos: false },
-                  { label: "Deduction", val: payslip.monthly_deduction, pos: false },
+                  { label: "Basic", val: payslip.basic },
+                  { label: "Transport Allowance", val: payslip.transport_allowance },
+                  { label: "Housing Allowance", val: payslip.housing_allowance },
+                  { label: "Other Allowances", val: payslip.other_allowances },
+                  { label: "Overtime", val: payslip.overtime },
+                  { label: "Bonus", val: payslip.bonus },
                 ].map((item) => (
-                  <div key={item.label} className="flex justify-between py-2.5 border-b border-gray-100">
+                  <div key={item.label} className="flex justify-between py-2 border-b border-gray-100">
                     <span className="text-gray-500 text-sm">{item.label}</span>
-                    <span className={`font-semibold text-sm ${item.pos ? "" : "text-red-600"}`}>
-                      {item.pos ? "" : "-"}{fmt(item.val)}
-                    </span>
+                    <span className="font-semibold text-sm">{fmt(item.val)}</span>
                   </div>
                 ))}
+                <div className="flex justify-between py-2.5 border-b border-gray-200 bg-gray-50/60 px-1">
+                  <span className="text-gray-700 text-sm font-semibold">Gross</span>
+                  <span className="font-semibold text-sm">{fmt(payslip.gross)}</span>
+                </div>
+
+                <div className="text-[11px] font-bold uppercase text-gray-400 pt-4 pb-1">Deductions</div>
+                {[
+                  { label: "Tax", val: payslip.tax },
+                  { label: "Absent", val: payslip.absent },
+                  { label: "Lateness", val: payslip.lateness },
+                  { label: "Disciplinary Action", val: payslip.disciplinary_action },
+                  { label: "Loan / IOU", val: payslip.loan_iou },
+                  { label: "Food Deduction", val: payslip.food_deduction },
+                ].map((item) => (
+                  <div key={item.label} className="flex justify-between py-2 border-b border-gray-100">
+                    <span className="text-gray-500 text-sm">{item.label}</span>
+                    <span className="font-semibold text-sm text-red-600">-{fmt(item.val)}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between py-2.5 border-b border-gray-200 bg-gray-50/60 px-1">
+                  <span className="text-gray-700 text-sm font-semibold">Total Deductions</span>
+                  <span className="font-semibold text-sm text-red-600">-{fmt(payslip.total_deductions)}</span>
+                </div>
+
                 <div className="flex justify-between pt-4 mt-2 border-t-2 border-navy-600">
-                  <span className="font-bold text-base text-navy-600">Total Salary</span>
-                  <span className="font-bold text-xl text-navy-600">{fmt(payslip.total_salary)}</span>
+                  <span className="font-bold text-base text-navy-600">Net Pay</span>
+                  <span className="font-bold text-xl text-navy-600">{fmt(payslip.netpay)}</span>
                 </div>
               </div>
               <div className="flex gap-3 mt-6">

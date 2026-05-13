@@ -18,7 +18,7 @@ export default function AdminOverview() {
     fetch("/api/complaints").then((r) => r.json()).then((d) => d.success && setComplaints(d.data || []));
   }, []);
 
-  const totalPayroll = salaries.reduce((s, r) => s + r.total_salary, 0);
+  const totalPayroll = salaries.reduce((s, r) => s + r.netpay, 0);
   const pendingComplaints = complaints.filter((c) => c.status === "Pending").length;
   const inReview = complaints.filter((c) => c.status === "In Review").length;
   const resolved = complaints.filter((c) => c.status === "Resolved").length;
