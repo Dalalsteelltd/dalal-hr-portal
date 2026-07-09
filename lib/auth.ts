@@ -6,7 +6,7 @@ const SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "fallback-secret-change-in-production"
 );
 
-const COOKIE_NAME = "dsi_session";
+const COOKIE_NAME = "sbc_session";
 
 /**
  * Create a signed JWT token for an authenticated user.

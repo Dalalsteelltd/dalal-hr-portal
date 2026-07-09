@@ -2,23 +2,23 @@
 
 import Image from "next/image";
 
-interface DsiLogoProps {
+interface SbcLogoProps {
   className?: string;
   width?: number;
   variant?: "full" | "compact";
 }
 
-export default function DsiLogo({
+export default function SbcLogo({
   className = "",
   width = 180,
   variant = "full",
-}: DsiLogoProps) {
+}: SbcLogoProps) {
   const height = Math.round(width * (variant === "full" ? 0.56 : 0.5));
 
   return (
     <Image
-      src="/dalal-hr-logo.png"
-      alt="Dalal Steel Ltd"
+      src="/sunnybell-hr-logo.jpeg"
+      alt="Sunnybell Ltd"
       width={width}
       height={height}
       priority

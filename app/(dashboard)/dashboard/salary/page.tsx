@@ -46,7 +46,7 @@ export default function SalaryPage() {
       th{background:#0D2D5E;color:white;font-weight:600}h1{color:#0D2D5E}h3{color:#0D2D5E;margin:20px 0 10px}
       .total{background:#F4F6F9;font-weight:700}</style></head><body>
       <div style="text-align:center;border-bottom:3px solid #0D2D5E;padding-bottom:20px;margin-bottom:20px">
-        <h1>DALAL STEEL LTD</h1><p style="color:#64748B">Employee Payslip - ${r.month}</p></div>
+        <h1>SUNNYBELL LTD</h1><p style="color:#64748B">Employee Payslip - ${r.month}</p></div>
       <h3>Employee Details</h3>
       <table><tr><th>Employee ID</th><td>${user.employee_id}</td><th>Name</th><td>${user.full_name}</td></tr>
       <tr><th>Department</th><td>${user.department}</td><th>Period</th><td>${r.month}</td></tr></table>
@@ -73,7 +73,7 @@ export default function SalaryPage() {
       <div style="display:flex;justify-content:space-between;margin-top:60px">
       <div><div style="border-top:1px solid #333;width:200px;padding-top:8px;font-size:12px">Employee Signature</div></div>
       <div><div style="border-top:1px solid #333;width:200px;padding-top:8px;font-size:12px">HR Manager</div></div></div>
-      <p style="text-align:center;margin-top:40px;font-size:11px;color:#94A3B8">Computer-generated document. © 2026 Dalal Steel Industries</p>
+      <p style="text-align:center;margin-top:40px;font-size:11px;color:#94A3B8">Computer-generated document. © 2026 Sunnybell Ltd</p>
       </body></html>`);
     w.document.close();
     w.print();

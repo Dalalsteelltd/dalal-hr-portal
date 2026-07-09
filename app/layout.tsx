@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dalal Steel Ltd - HR Portal",
-  description: "Employee management portal for Dalal Steel Industries",
+  title: "Sunnybell Ltd - HR Portal",
+  description: "Employee management portal for Sunnybell",
   icons: { icon: "/favicon.ico" },
 };
 

@@ -1,6 +1,6 @@
-# 🏗️ Dalal Steel Ltd — HR Portal
+# 🔔 Sunnybell Ltd — HR Portal
 
-A production-ready HR management portal for **Dalal Steel Ltd**, built with **Next.js 15**, **TailwindCSS**, and **Google Sheets** as the backend database.
+A production-ready HR management portal for **Sunnybell Ltd**, built with **Next.js 15**, **TailwindCSS**, and **Google Sheets** as the backend database.
 
 ## Features
 
@@ -47,17 +47,17 @@ Your Google Spreadsheet must have these **3 tabs** with exact column headers:
 ### Tab 1: `WORKERS INFO`
 | employee_id | password | full_name | telephone | dob | gender | department |
 |---|---|---|---|---|---|---|
-| DSI001 | pass123 | John Adewale | +2348012345678 | 1990-05-15 | Male | Engineering |
+| SBC001 | pass123 | John Adewale | +2348012345678 | 1990-05-15 | Male | Engineering |
 
 ### Tab 2: `SALARY`
 | employee_id | full_name | month | tax | netpay | monthly_deduction | allowance | bonus | total_salary |
 |---|---|---|---|---|---|---|---|---|
-| DSI001 | John Adewale | January 2026 | 25000 | 180000 | 10000 | 35000 | 15000 | 195000 |
+| SBC001 | John Adewale | January 2026 | 25000 | 180000 | 10000 | 35000 | 15000 | 195000 |
 
 ### Tab 3: `COMPLAINT`
 | employee_id | full_name | complaint | status | date_submitted |
 |---|---|---|---|---|
-| DSI001 | John Adewale | AC not working in office | Pending | 2026-01-15 |
+| SBC001 | John Adewale | AC not working in office | Pending | 2026-01-15 |
 
 ---
 
@@ -66,7 +66,7 @@ Your Google Spreadsheet must have these **3 tabs** with exact column headers:
 ### Step 1: Create a Google Cloud Service Account
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project (e.g., "dalal-steel-hr")
+2. Create a new project (e.g., "sunnybell-hr")
 3. Enable the **Google Sheets API**:
    - Go to **APIs & Services → Library**
    - Search "Google Sheets API" → Click **Enable**
@@ -98,11 +98,11 @@ Your Google Spreadsheet must have these **3 tabs** with exact column headers:
 
 1. Push your project to GitHub:
    ```bash
-   cd dalal-hr-portal
+   cd sunnybell-hr-portal
    git init
    git add .
-   git commit -m "Initial commit - Dalal Steel HR Portal"
-   git remote add origin https://github.com/your-username/dalal-hr-portal.git
+   git commit -m "Initial commit - Sunnybell HR Portal"
+   git remote add origin https://github.com/your-username/sunnybell-hr-portal.git
    git push -u origin main
    ```
 
@@ -124,7 +124,7 @@ Your Google Spreadsheet must have these **3 tabs** with exact column headers:
 ### Step 4: Custom Domain (Optional)
 
 1. In Vercel, go to **Settings → Domains**
-2. Add your domain (e.g., `hr.dalalsteel.com`)
+2. Add your domain (e.g., `hr.sunnybell.com`)
 3. Update your DNS records as instructed by Vercel
 4. SSL is automatic
 
@@ -134,8 +134,8 @@ Your Google Spreadsheet must have these **3 tabs** with exact column headers:
 
 ```bash
 # Clone and install
-git clone https://github.com/your-username/dalal-hr-portal.git
-cd dalal-hr-portal
+git clone https://github.com/your-username/sunnybell-hr-portal.git
+cd sunnybell-hr-portal
 npm install
 
 # Configure environment
@@ -152,7 +152,7 @@ npm run dev
 ## Project Structure
 
 ```
-dalal-hr-portal/
+sunnybell-hr-portal/
 ├── app/
 │   ├── api/
 │   │   ├── auth/       → login, logout, session
@@ -166,7 +166,7 @@ dalal-hr-portal/
 │   ├── login/          → login page
 │   └── layout.tsx      → root layout
 ├── components/
-│   ├── ui/             → DsiLogo SVG
+│   ├── ui/             → SbcLogo (company logo)
 │   └── layout/         → SidebarLayout
 ├── hooks/              → useAuth
 ├── lib/                → auth (JWT), rate-limit
@@ -181,6 +181,6 @@ dalal-hr-portal/
 
 ## Support
 
-Built for Dalal Steel Ltd. For technical support, contact the development team.
+Built for Sunnybell Ltd. For technical support, contact the development team.
 
-© 2026 Dalal Steel Industries. All rights reserved.
+© 2026 Sunnybell Ltd. All rights reserved.

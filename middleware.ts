@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // Check session cookie
-  const token = request.cookies.get("dsi_session")?.value;
+  const token = request.cookies.get("sbc_session")?.value;
   if (!token) {
     // API routes return 401
     if (pathname.startsWith("/api/")) {
@@ -64,7 +64,7 @@ export async function middleware(request: NextRequest) {
       ? NextResponse.json({ success: false, error: "Session expired" }, { status: 401 })
       : NextResponse.redirect(new URL("/login", request.url));
 
-    response.cookies.delete("dsi_session");
+    response.cookies.delete("sbc_session");
     return response;
   }
 }

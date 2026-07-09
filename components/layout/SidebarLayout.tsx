@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import DsiLogo from "@/components/ui/DsiLogo";
+import SbcLogo from "@/components/ui/SbcLogo";
 import type { AuthUser } from "@/types";
 
 interface SidebarLayoutProps {
@@ -50,11 +50,11 @@ export default function SidebarLayout({ user, onLogout, children }: SidebarLayou
       <div className="border-b border-white/10" style={{ padding: collapsed ? "16px 8px" : "20px 16px" }}>
         {collapsed ? (
           <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-lg font-black mx-auto">
-            D
+            S
           </div>
         ) : (
           <div className="flex justify-center">
-            <DsiLogo width={180} />
+            <SbcLogo width={180} />
           </div>
         )}
       </div>
@@ -170,7 +170,7 @@ export default function SidebarLayout({ user, onLogout, children }: SidebarLayou
 
         {/* Footer */}
         <div className="px-8 py-4 border-t border-gray-200 text-center text-xs text-gray-400">
-          © 2026 Dalal Steel Industries. All rights reserved. | HR Management Portal v1.0
+          © 2026 Sunnybell Ltd. All rights reserved. | HR Management Portal v1.0
         </div>
       </div>
     </div>

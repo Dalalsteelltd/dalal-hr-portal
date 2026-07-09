@@ -20,7 +20,7 @@ module.exports = {
           800: "#071934",
           900: "#040F1F",
         },
-        dsi: {
+        sbc: {
           red: "#CC0000",
           gold: "#B8860B",
         },

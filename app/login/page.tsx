@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import DsiLogo from "@/components/ui/DsiLogo";
+import SbcLogo from "@/components/ui/SbcLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -66,7 +66,7 @@ export default function LoginPage() {
 
         {/* top: logo */}
         <div className="relative z-10 flex items-center gap-3">
-          <DsiLogo width={170} />
+          <SbcLogo width={170} />
         </div>
 
         {/* middle: hero copy */}
@@ -75,7 +75,7 @@ export default function LoginPage() {
             HUMAN RESOURCES PORTAL
           </div>
           <h1 className="text-3xl lg:text-5xl font-bold leading-tight mb-4">
-            Welcome back to <span className="text-amber-300">Dalal Steel</span>
+            Welcome back to <span className="text-amber-300">Sunnybell</span>
           </h1>
           <p className="text-white/70 text-base lg:text-lg leading-relaxed mb-8 max-w-md">
             Manage your payroll, lodge complaints, and stay connected with HR — all in one secure place.
@@ -91,7 +91,7 @@ export default function LoginPage() {
 
         {/* bottom: copyright */}
         <div className="relative z-10 text-xs text-white/40 flex flex-wrap gap-x-4">
-          <span>© 2026 Dalal Steel Industries Ltd.</span>
+          <span>© 2026 Sunnybell Ltd.</span>
           <span>All rights reserved.</span>
         </div>
       </div>
@@ -154,7 +154,7 @@ export default function LoginPage() {
                 <input
                   value={empId}
                   onChange={(e) => setEmpId(e.target.value)}
-                  placeholder={isAdmin ? "admin" : "e.g. DSI001"}
+                  placeholder={isAdmin ? "admin" : "e.g. SBC001"}
                   className="input-field"
                   autoComplete="username"
                   required
@@ -187,12 +187,12 @@ export default function LoginPage() {
 
             <p className="text-center text-xs text-gray-400 mt-6">
               Trouble signing in? Contact HR at{" "}
-              <span className="font-semibold text-navy-600">hr@dalalsteel.com</span>
+              <span className="font-semibold text-navy-600">hr@sunnybell.com</span>
             </p>
           </div>
 
           <p className="text-center mt-6 text-[11px] text-gray-400">
-            Powered by Dalal Steel Industries · Secure HR System
+            Powered by Sunnybell · Secure HR System
           </p>
         </div>
       </div>

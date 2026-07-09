@@ -33,7 +33,7 @@ export default function DashboardPage() {
         <h2 className="text-2xl font-bold mb-1">
           {greeting}, {user.full_name.split(" ")[0]}!
         </h2>
-        <p className="text-sm text-white/60">Welcome to your Dalal Steel employee portal</p>
+        <p className="text-sm text-white/60">Welcome to your Sunnybell employee portal</p>
       </div>
 
       {/* Quick stats */}
